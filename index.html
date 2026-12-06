@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>观照 Guanzhao — 观照自心，安住当下 | 东方静心应用</title>
+  <meta name="description" content="观照是一款融合冥想练习、国学经典阅读与修心日记的东方静心应用。支持 Android 下载，帮你于喧嚣中安住当下。" />
+  <meta name="theme-color" content="#f6f3ea" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="观照 Guanzhao — 观照自心，安住当下" />
+  <meta property="og:description" content="冥想引导、自然声场、九部国学经典与修心日记。把一方安静，装进口袋。" />
+  <meta property="og:image" content="assets/icon-1024.png" />
+  <link rel="icon" type="image/png" sizes="216x216" href="assets/icon-216.png" />
+  <link rel="apple-touch-icon" href="assets/icon-216.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+  <!-- ============ 图标库 ============ -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-lotus" viewBox="0 0 64 64">
+      <circle cx="32" cy="28" r="15" fill="currentColor" opacity=".14" />
+      <path d="M32 44C24.5 43.2 18.6 37.7 17.8 29.4C24.8 30.2 30.4 35.4 32 44Z" fill="currentColor" opacity=".34" />
+      <path d="M32 44C39.5 43.2 45.4 37.7 46.2 29.4C39.2 30.2 33.6 35.4 32 44Z" fill="currentColor" opacity=".34" />
+      <path d="M32 46C22.4 46 14.8 40.6 12 32.6C21.3 33.6 28.6 38.6 32 46Z" fill="currentColor" opacity=".62" />
+      <path d="M32 46C41.6 46 49.2 40.6 52 32.6C42.7 33.6 35.4 38.6 32 46Z" fill="currentColor" opacity=".62" />
+      <path d="M32 44C22 41.4 16 32.8 16 23.6C25 27 30.6 35.2 32 44Z" fill="currentColor" opacity=".9" />
+      <path d="M32 44C42 41.4 48 32.8 48 23.6C39 27 33.4 35.2 32 44Z" fill="currentColor" opacity=".9" />
+      <path d="M32 46C28.5 38.8 28.5 28.8 32 20C35.5 28.8 35.5 38.8 32 46Z" fill="currentColor" />
+      <path d="M32 47.5C23 49.6 15 48.6 10.4 46.4C18.4 43.4 26.8 43.4 32 47.5Z" fill="currentColor" opacity=".42" />
+      <path d="M32 47.5C41 49.6 49 48.6 53.6 46.4C45.6 43.4 37.2 43.4 32 47.5Z" fill="currentColor" opacity=".42" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.5v11.2m0 0 4.1-4.1M12 14.7l-4.1-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M4.8 16.6v1.9c0 1.1.9 2 2 2h10.4c1.1 0 2-.9 2-2v-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13.4M13.2 6.6 19 12l-5.8 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="7" y="5" width="3.2" height="14" rx="1.4" fill="currentColor" />
+      <rect x="13.8" y="5" width="3.2" height="14" rx="1.4" fill="currentColor" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M19.4 14.6C18.2 15.3 16.8 15.7 15.3 15.7C11 15.7 7.5 12.2 7.5 7.9C7.5 6.5 7.9 5.1 8.6 3.9C5.2 5 3 8.1 3 11.6C3 16.3 6.7 20 11.4 20C14.8 20 17.8 18.1 19.4 14.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.5" fill="none" />
+      <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6.4C10.4 5 8.4 4.4 4.6 4.4v13.2c3.8 0 5.8.6 7.4 2 1.6-1.4 3.6-2 7.4-2V4.4c-3.8 0-5.8.6-7.4 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <path d="M12 6.6v12.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M4.5 19.5l1-4.2L15.8 5a2.1 2.1 0 0 1 3 3L8.7 18.5l-4.2 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <path d="M13.5 7.2l3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24">
+      <path d="M3 12h2.2M8 6.8v10.4M12 4.2v15.6M16 7.8v8.4M20.8 12H23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12.2 3.2c.4 3.6-2.9 4.6-2.9 7.3 0 1.5 1.1 2.5 2.4 2.5 1.5 0 2.5-1.2 2.4-2.8 2.1 1.6 3.4 3.6 3.4 5.7 0 3.4-2.9 5.9-6.3 5.9-3.6 0-6.4-2.6-6.4-6.1 0-4.4 5.3-6.1 7.4-12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M12 20v-8.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M12 11C12 7.9 9.7 5.2 6.2 4.4 5.6 8 7.9 10.8 12 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <path d="M12 13.4C12 10.3 14.3 7.6 17.8 6.8 18.4 10.4 16.1 13.2 12 13.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <path d="M7.6 20h8.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M4.5 10.8C6.6 10.8 8 9.4 12 6.2c4 3.2 5.4 4.6 7.5 4.6v7.6c0 .9-.7 1.6-1.6 1.6H6.1c-.9 0-1.6-.7-1.6-1.6v-7.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      <path d="M9.6 20v-4.8c0-.9.7-1.6 1.6-1.6h1.6c.9 0 1.6.7 1.6 1.6V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.2" r="3.4" stroke="currentColor" stroke-width="1.5" fill="none" />
+      <path d="M4.9 19.6C5.5 16.4 8.3 14.4 12 14.4s6.5 2 7.1 5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5.2 12.4l4.2 4.2 9.4-9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24">
+      <path d="M6.4 6v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      <path d="M17.6 6.6v10.8L9.2 12l8.4-5.4Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-next" viewBox="0 0 24 24">
+      <path d="M17.6 6v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      <path d="M6.4 6.6v10.8L14.8 12 6.4 6.6Z" fill="currentColor" />
+    </symbol>
+  </svg>
+
+  <!-- ============ 导航 ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="观照首页">
+        <span class="brand__mark"><svg class="i"><use href="#i-lotus" /></svg></span>
+        <span class="brand__text"><strong>观照</strong><em>GUANZHAO</em></span>
+      </a>
+      <nav class="nav__links" aria-label="主导航">
+        <a href="#idea">理念</a>
+        <a href="#features">功能</a>
+        <a href="#screens">界面</a>
+        <a href="#library">典藏</a>
+        <a href="#download">下载</a>
+        <a href="#faq">问答</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式" aria-pressed="false">
+          <svg class="theme-toggle__moon"><use href="#i-moon" /></svg>
+          <svg class="theme-toggle__sun"><use href="#i-sun" /></svg>
+        </button>
+        <a class="btn btn--small" href="#download">下载体验</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal" style="--d:.05s"><span class="eyebrow__line"></span>东方静心应用 · MINDFULNESS &amp; CLASSICS</p>
+          <div class="hero__title-row">
+            <h1 class="hero__title reveal" style="--d:.12s">观照</h1>
+            <span class="seal reveal" style="--d:.3s" aria-hidden="true">觀照</span>
+          </div>
+          <p class="hero__latin reveal" style="--d:.2s">G U A N &nbsp; Z H A O</p>
+          <p class="hero__slogan reveal" style="--d:.26s">观照自心 · 安住当下</p>
+          <p class="hero__lead reveal" style="--d:.34s">在喧嚣与信息之间，留一方安静给自己。冥想引导、自然声场、九部国学经典与修心日记，都在这里。</p>
+          <div class="hero__cta reveal" style="--d:.42s">
+            <a class="btn btn--primary" href="downloads/guanzhao-android-1.1.4.apk" download="guanzhao-android-1.1.4.apk" type="application/vnd.android.package-archive">
+              <svg class="i"><use href="#i-download" /></svg>
+              下载安卓版
+              <span class="btn__meta">v1.1.4</span>
+            </a>
+            <a class="btn btn--ghost" href="#features">了解功能 <svg class="i"><use href="#i-arrow" /></svg></a>
+          </div>
+          <div class="hero__meta reveal" style="--d:.5s">
+            <span>Android 8.0+</span><i></i><span>约 98 MB</span><i></i><span>免费体验版</span>
+          </div>
+          <p class="hero__note reveal" style="--d:.56s">iOS 与 HarmonyOS 版本正在准备中。</p>
+        </div>
+
+        <div class="hero__art reveal" style="--d:.22s" aria-hidden="true">
+          <div class="hero__sun"></div>
+          <div class="hero__ring hero__ring--1"></div>
+          <div class="hero__ring hero__ring--2"></div>
+
+          <div class="phone phone--hero">
+            <span class="phone__notch"></span>
+            <div class="phone__screen">
+              <div class="p-status"><span>07:24</span><span class="p-status__right"><i></i><i></i><i></i></span></div>
+              <div class="p-home">
+                <p class="p-date">十一月廿二 · 星期六</p>
+                <h2 class="p-greet">早安，旅人</h2>
+                <div class="p-pills">
+                  <span>连续修行 <b>21</b> 天</span>
+                  <span>本月 <b>18</b> 天</span>
+                </div>
+                <div class="p-quote">
+                  <div class="p-quote__body">
+                    <span class="p-quote__eyebrow">今日智慧 · DAILY WISDOM</span>
+                    <p class="p-quote__text">应无所住，<br />而生其心。</p>
+                    <span class="p-quote__src">——《金刚经》第十品</span>
+                  </div>
+                </div>
+                <div class="p-sec"><b>推荐冥想</b><span>查看全部</span></div>
+                <div class="p-tracks">
+                  <div class="p-track">
+                    <svg class="p-lotus"><use href="#i-lotus" /></svg>
+                    <b>晨间唤醒</b><small>10 分钟 · 引导</small>
+                  </div>
+                  <div class="p-track p-track--gold">
+                    <svg class="p-lotus"><use href="#i-lotus" /></svg>
+                    <b>睡前放松</b><small>15 分钟 · 引导</small>
+                  </div>
+                </div>
+                <div class="p-sec"><b>今日修行</b><span>1 / 3</span></div>
+                <div class="p-progress"><i></i></div>
+                <div class="p-rows">
+                  <div class="p-row">
+                    <span class="p-row__icon"><svg><use href="#i-moon" /></svg></span>
+                    <span class="p-row__text"><b>冥想</b><small>晨间唤醒 · 10 分钟</small></span>
+                    <span class="p-row__btn is-done"><svg><use href="#i-check" /></svg></span>
+                  </div>
+                  <div class="p-row">
+                    <span class="p-row__icon p-row__icon--gold"><svg><use href="#i-book" /></svg></span>
+                    <span class="p-row__text"><b>阅读</b><small>打开一篇经典读一读</small></span>
+                    <span class="p-row__btn"><svg><use href="#i-play" /></svg></span>
+                  </div>
+                  <div class="p-row">
+                    <span class="p-row__icon p-row__icon--ink"><svg><use href="#i-pen" /></svg></span>
+                    <span class="p-row__text"><b>日记</b><small>记录此刻的情绪与念头</small></span>
+                    <span class="p-row__btn"><svg><use href="#i-play" /></svg></span>
+                  </div>
+                </div>
+                <p class="p-blessing">不急于抵达，允许自己慢慢来。</p>
+                <div class="p-tabbar">
+                  <span class="is-active"><svg><use href="#i-home" /></svg><em>首页</em></span>
+                  <span><svg><use href="#i-book" /></svg><em>精进</em></span>
+                  <span><svg><use href="#i-leaf" /></svg><em>成长</em></span>
+                  <span><svg><use href="#i-user" /></svg><em>我的</em></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--quote">
+            <span class="float-card__label">今日一偈</span>
+            <p>心无挂碍，无有恐怖。</p>
+            <span class="float-card__src">《心经》</span>
+          </div>
+          <div class="float-card float-card--streak">
+            <span class="float-card__flame"><svg><use href="#i-flame" /></svg></span>
+            <div><b>21</b><span>天连续修行</span></div>
+          </div>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#idea" aria-label="向下浏览"><span>向下</span><i></i></a>
+    </section>
+
+    <!-- ============ 理念 ============ -->
+    <section class="manifesto" id="idea">
+      <span class="manifesto__watermark" aria-hidden="true">观</span>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">01</span>
+          <div class="sec-head__main">
+            <p class="eyebrow">理念 · OUR INTENT</p>
+            <h2>不是逃离喧嚣，<br />而是学会在其中安住。</h2>
+          </div>
+          <p class="sec-lead">「观照」二字，取自佛家“观照自心”。我们不急着让你清空念头，也不承诺一夜之间变得平静，只是陪你坐下来，看见呼吸，看见情绪，看见那些反复出现的念头。</p>
+        </div>
+
+        <div class="principles">
+          <article class="principle reveal" style="--d:.05s">
+            <span class="principle__char" aria-hidden="true">观</span>
+            <h3>看见</h3>
+            <p>看见念头升起，也看见它散去。不评判，不追逐。</p>
+            <span class="principle__en">OBSERVE</span>
+          </article>
+          <article class="principle reveal" style="--d:.14s">
+            <span class="principle__char" aria-hidden="true">照</span>
+            <h3>照亮</h3>
+            <p>以经典为镜，照见那些被忽略的内心角落。</p>
+            <span class="principle__en">ILLUMINATE</span>
+          </article>
+          <article class="principle reveal" style="--d:.23s">
+            <span class="principle__char" aria-hidden="true">住</span>
+            <h3>安住</h3>
+            <p>在每一次呼吸里回到当下，让安静成为日常。</p>
+            <span class="principle__en">ABIDE</span>
+          </article>
+        </div>
+
+        <blockquote class="manifesto__quote reveal">
+          <p>“应无所住，而生其心。”</p>
+          <cite>《金刚经》第十品</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ 功能 ============ -->
+    <section class="features" id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">02</span>
+          <div class="sec-head__main">
+            <p class="eyebrow">功能 · WHAT'S INSIDE</p>
+            <h2>六件小事，<br />把安静放回日常。</h2>
+          </div>
+          <p class="sec-lead">没有复杂的路径，也没有催促你的红点。打开观照，选择此刻需要的一件事，然后慢慢来。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal" style="--d:.03s">
+            <div class="feature__top"><span class="feature__no">01</span><span class="feature__icon"><svg><use href="#i-moon" /></svg></span></div>
+            <h3>冥想引导</h3>
+            <p>晨间唤醒、睡前放松、数息观、行禅、四念处。从三分钟开始，跟着声音与呼吸慢慢沉下来。</p>
+            <span class="feature__tag">GUIDED MEDITATION</span>
+          </article>
+          <article class="feature reveal" style="--d:.09s">
+            <div class="feature__top"><span class="feature__no">02</span><span class="feature__icon"><svg><use href="#i-wave" /></svg></span></div>
+            <h3>自然声场</h3>
+            <p>深眠棕噪、静心粉噪、专注白噪。支持息屏与后台播放，倍速、循环与断点续听。</p>
+            <span class="feature__tag">NATURAL SOUNDS</span>
+          </article>
+          <article class="feature reveal" style="--d:.15s">
+            <div class="feature__top"><span class="feature__no">03</span><span class="feature__icon"><svg><use href="#i-book" /></svg></span></div>
+            <h3>国学经典</h3>
+            <p>《道德经》《金刚经》《心经》《了凡四训》《传习录》《菜根谭》等九部经典，分章阅读、字号调节、断点续读。</p>
+            <span class="feature__tag">CHINESE CLASSICS</span>
+          </article>
+          <article class="feature reveal" style="--d:.03s">
+            <div class="feature__top"><span class="feature__no">04</span><span class="feature__icon"><svg><use href="#i-sun" /></svg></span></div>
+            <h3>每日一偈</h3>
+            <p>每天一句经典偈语，附白话释义与一念觉察。把古老的智慧，落到今天的生活里。</p>
+            <span class="feature__tag">DAILY VERSE</span>
+          </article>
+          <article class="feature reveal" style="--d:.09s">
+            <div class="feature__top"><span class="feature__no">05</span><span class="feature__icon"><svg><use href="#i-pen" /></svg></span></div>
+            <h3>修心日记</h3>
+            <p>记录心情与念头，写下此刻的觉察。日子会过去，看见会留下。</p>
+            <span class="feature__tag">INNER JOURNAL</span>
+          </article>
+          <article class="feature reveal" style="--d:.15s">
+            <div class="feature__top"><span class="feature__no">06</span><span class="feature__icon"><svg><use href="#i-leaf" /></svg></span></div>
+            <h3>修行成长</h3>
+            <p>连续天数、七日曲线、三十日热力图与成就徽章。每一次安静，都有迹可循。</p>
+            <span class="feature__tag">YOUR PATH</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 界面 ============ -->
+    <section class="showcase" id="screens">
+      <div class="wrap">
+        <div class="sec-head sec-head--center reveal">
+          <span class="sec-index">03</span>
+          <div class="sec-head__main">
+            <p class="eyebrow">界面 · THE EXPERIENCE</p>
+            <h2>安静，也可以被看见。</h2>
+            <p class="sec-lead sec-lead--center">从首页的一句偈语，到睡前的一段声音，再到一页慢慢读完的经典。界面克制，留白充足，让注意力回到内容本身。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase__rail">
+        <figure class="shot reveal" style="--d:.05s">
+          <div class="phone phone--sm" aria-hidden="true">
+            <span class="phone__notch"></span>
+            <div class="phone__screen">
+              <div class="p-status"><span>22:10</span><span class="p-status__right"><i></i><i></i><i></i></span></div>
+              <div class="p-player">
+                <div class="p-player__head"><span class="p-player__back"><svg><use href="#i-chevron" /></svg></span><em>引导冥想</em><span></span></div>
+                <div class="p-player__art">
+                  <span class="p-player__breath"></span>
+                  <span class="p-player__ring"></span>
+                  <svg class="p-player__lotus"><use href="#i-lotus" /></svg>
+                </div>
+                <h3>数息观</h3>
+                <p class="p-player__meta">10 分钟 · 跟随呼吸，数息而入</p>
+                <div class="p-player__bar"><i></i></div>
+                <div class="p-player__time"><span>04:12</span><span>10:00</span></div>
+                <div class="p-player__controls">
+                  <span><svg><use href="#i-prev" /></svg></span>
+                  <span class="p-player__play"><svg><use href="#i-pause" /></svg></span>
+                  <span><svg><use href="#i-next" /></svg></span>
+                </div>
+                <div class="p-player__chips"><span>0.8×</span><span class="is-active">1.0×</span><span>1.2×</span></div>
+                <p class="p-player__note">支持息屏与后台播放</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>播放</b><span>息屏之后，声音继续</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--d:.14s">
+          <div class="phone phone--sm" aria-hidden="true">
+            <span class="phone__notch"></span>
+            <div class="phone__screen">
+              <div class="p-status"><span>06:48</span><span class="p-status__right"><i></i><i></i><i></i></span></div>
+              <div class="p-read">
+                <div class="p-read__head"><span class="p-player__back"><svg><use href="#i-chevron" /></svg></span><em>经典</em><span class="p-read__font">Aa</span></div>
+                <div class="p-read__cover">
+                  <span class="p-read__cover-mask"></span>
+                  <b>金刚经</b>
+                  <small>姚秦 · 鸠摩罗什 译</small>
+                </div>
+                <p class="p-read__chapter">第三十二品 · 应化非真分</p>
+                <div class="p-read__text">
+                  <p>“一切有为法，如梦幻泡影，</p>
+                  <p>如露亦如电，应作如是观。”</p>
+                  <p>佛说是经已，长老须菩提，</p>
+                  <p>及诸比丘、比丘尼、优婆塞、</p>
+                  <p>优婆夷，一切世间天人阿修罗，</p>
+                  <p>闻佛所说，皆大欢喜。</p>
+                </div>
+                <div class="p-read__foot">
+                  <span>字号</span>
+                  <span class="p-read__sizes"><b>A−</b><b class="is-active">A</b><b>A+</b></span>
+                  <span class="p-read__pct">已读 68%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>阅读</b><span>九部经典，随心展卷</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--d:.23s">
+          <div class="phone phone--sm" aria-hidden="true">
+            <span class="phone__notch"></span>
+            <div class="phone__screen">
+              <div class="p-status"><span>21:36</span><span class="p-status__right"><i></i><i></i><i></i></span></div>
+              <div class="p-growth">
+                <div class="p-growth__head"><b>成长</b><span>十一月</span></div>
+                <div class="p-growth__hero">
+                  <span class="p-growth__label">连续修行</span>
+                  <strong>21<em>天</em></strong>
+                  <div class="p-growth__stats"><span>本月 <b>18</b> 天</span><span>累计 <b>7.5</b> 小时</span></div>
+                </div>
+                <div class="p-growth__chart">
+                  <span style="--h:42%"></span><span style="--h:66%"></span><span style="--h:38%"></span><span style="--h:82%"></span><span style="--h:58%"></span><span style="--h:92%"></span><span style="--h:72%"></span>
+                </div>
+                <div class="p-growth__heat">
+                  <span class="h0"></span><span class="h2"></span><span class="h1"></span><span class="h3"></span><span class="h0"></span><span class="h2"></span><span class="h4"></span>
+                  <span class="h1"></span><span class="h3"></span><span class="h2"></span><span class="h4"></span><span class="h2"></span><span class="h3"></span><span class="h1"></span>
+                  <span class="h2"></span><span class="h4"></span><span class="h3"></span><span class="h2"></span><span class="h1"></span><span class="h3"></span><span class="h2"></span>
+                  <span class="h4"></span><span class="h3"></span><span class="h2"></span><span class="h1"></span><span class="h3"></span><span class="h4"></span><span class="h3"></span>
+                </div>
+                <div class="p-growth__badges">
+                  <span><b>晨</b><small>早起七日</small></span>
+                  <span><b>定</b><small>静心十时</small></span>
+                  <span><b>慧</b><small>读经九部</small></span>
+                </div>
+                <p class="p-growth__quote">不急于抵达，允许自己慢慢来。</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>成长</b><span>每一次安静，都有迹可循</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 声音与典藏 ============ -->
+    <section class="library" id="library">
+      <div class="library__glow" aria-hidden="true"></div>
+      <div class="wrap library__grid">
+        <div class="library__intro reveal">
+          <p class="eyebrow eyebrow--light">04 · 声音与典藏</p>
+          <h2>声音先安静下来，<br />文字才沉得进心里。</h2>
+          <p class="library__lead">多段引导冥想与自然声场，九部可以反复读的国学经典。所有内容都支持息屏与后台播放，陪你走过通勤、午后与长夜。</p>
+          <a class="btn btn--gold" href="#download">把观照带在身边 <svg class="i"><use href="#i-arrow" /></svg></a>
+        </div>
+        <div class="library__lists reveal" style="--d:.12s">
+          <div class="lib-group">
+            <h3><span>声</span>声音</h3>
+            <ul>
+              <li>晨间唤醒</li><li>睡前放松</li><li>数息观</li><li>行禅</li>
+              <li>四念处</li><li>深眠棕噪</li><li>静心粉噪</li><li>专注白噪</li>
+            </ul>
+          </div>
+          <div class="lib-group">
+            <h3><span>典</span>典藏</h3>
+            <ul>
+              <li>道德经</li><li>金刚经</li><li>心经</li><li>了凡四训</li>
+              <li>王阳明心学</li><li>菜根谭</li><li>传习录</li><li>六祖坛经</li>
+              <li>大学 · 中庸</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <blockquote class="library__quote reveal">
+        <p>“心无挂碍，无挂碍故，无有恐怖。”</p>
+        <cite>《心经》</cite>
+      </blockquote>
+    </section>
+
+    <!-- ============ 下载 ============ -->
+    <section class="download" id="download">
+      <div class="wrap">
+        <div class="download__card reveal">
+          <div class="download__main">
+            <p class="eyebrow">05 · 下载</p>
+            <h2>把一方安静，<br />装进口袋。</h2>
+            <p class="download__lead">观照 Android 体验版已准备好。下载安装，从今天的三分钟开始。</p>
+            <div class="download__actions">
+              <a class="btn btn--primary btn--lg" id="downloadBtn" href="downloads/guanzhao-android-1.1.4.apk" download="guanzhao-android-1.1.4.apk" type="application/vnd.android.package-archive">
+                <svg class="i"><use href="#i-download" /></svg>
+                下载 Android 版
+                <span class="btn__meta">APK · 98 MB</span>
+              </a>
+            </div>
+            <p class="download__hint">当前为 v1.1.4 debug 体验版 · Android 8.0 及以上</p>
+          </div>
+          <div class="download__side">
+            <div class="appcard">
+              <div class="appcard__head">
+                <img src="assets/icon-216.png" alt="观照 App 图标" width="72" height="72" />
+                <div><b>观照</b><span>Guanzhao</span></div>
+              </div>
+              <div class="appcard__meta"><span>版本</span><b>1.1.4</b></div>
+              <div class="appcard__meta"><span>大小</span><b>约 98 MB</b></div>
+              <div class="appcard__meta"><span>系统</span><b>Android 8.0+</b></div>
+              <div class="appcard__meta"><span>语言</span><b>简体中文 / English</b></div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="install-steps">
+          <li class="reveal" style="--d:.03s"><span>01</span><div><b>下载安装包</b><p>点击上方按钮，将 APK 保存到手机。</p></div></li>
+          <li class="reveal" style="--d:.1s"><span>02</span><div><b>允许安装</b><p>如遇提示，请允许浏览器安装未知来源应用。</p></div></li>
+          <li class="reveal" style="--d:.17s"><span>03</span><div><b>开始观照</b><p>打开应用，完成登录，开始第一次静心。</p></div></li>
+        </ol>
+
+        <p class="download__notice reveal">安装提示：这是用于体验与测试的 debug 版本，部分手机可能提示“未知来源应用”或“未经安全检测”，请按系统提示选择“仍要安装”。修行记录、日记与阅读进度按账号隔离保存在本机。</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__grid">
+        <div class="faq__head reveal">
+          <p class="eyebrow">06 · 常见问题</p>
+          <h2>你可能<br />想知道</h2>
+          <p>关于安装、版本与数据，这里有一些回答。使用中的问题，也可以在 App 内「我的 → 意见反馈」告诉我们。</p>
+        </div>
+        <div class="faq__list">
+          <details class="reveal" open>
+            <summary>安装时提示“未知来源”怎么办？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>这是 Android 对非应用商店安装包的保护。请在系统设置中允许当前浏览器或文件管理器安装应用，返回安装页选择“仍要安装”即可。安装完成后，可以关闭这项权限。</p></div>
+          </details>
+          <details class="reveal">
+            <summary>这是正式版吗？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>当前提供的是 v1.1.4 debug 体验版，用于提前体验与测试。核心功能与正式版一致，但可能存在少量不稳定，欢迎通过 App 内反馈告诉我们。</p></div>
+          </details>
+          <details class="reveal">
+            <summary>支持 iPhone 或鸿蒙吗？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>目前优先提供 Android 版本。iOS 与 HarmonyOS 版本正在准备中，准备好后会在这里公布。</p></div>
+          </details>
+          <details class="reveal">
+            <summary>我的数据会上传吗？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>修行记录、日记与阅读进度按账号隔离保存在本机；登录与内容更新需要网络。我们不会把你的日记用于任何公开用途。</p></div>
+          </details>
+          <details class="reveal">
+            <summary>没有网络还能用吗？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>已下载的音频与内置经典可以离线使用；部分在线内容与账号同步需要网络连接。</p></div>
+          </details>
+          <details class="reveal">
+            <summary>如何更新到新版本？<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>下载新版本 APK 后直接覆盖安装即可，本地数据会保留。更新前建议确认账号已登录，以便恢复内容与进度。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div class="footer__brand">
+        <span class="brand__mark"><svg class="i"><use href="#i-lotus" /></svg></span>
+        <div><strong>观照</strong><span>观照自心 · 安住当下</span></div>
+      </div>
+      <nav class="footer__nav" aria-label="页脚导航">
+        <a href="#idea">理念</a>
+        <a href="#features">功能</a>
+        <a href="#screens">界面</a>
+        <a href="#download">下载</a>
+        <a href="#faq">问答</a>
+      </nav>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© 2026 观照 Guanzhao</span>
+      <span>本页为产品介绍与 Android 体验版下载页</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
