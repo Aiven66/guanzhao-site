@@ -281,6 +281,14 @@ html[data-theme="dark"] .grain {
   color: var(--ink);
 }
 
+.nav__links a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav__links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
 .nav__links a:hover::after {
   transform: scaleX(1);
 }
@@ -2320,6 +2328,26 @@ html[data-theme="dark"] .download__card {
   color: var(--ink-faint);
 }
 
+.download__consent {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--ink-faint);
+}
+
+.download__consent a,
+.faq__answer a {
+  color: var(--gold-deep);
+  border-bottom: 1px solid rgba(197, 160, 92, 0.45);
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.download__consent a:hover,
+.faq__answer a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
 .download__side {
   position: relative;
   z-index: 1;
@@ -2624,6 +2652,25 @@ html[data-theme="dark"] .footer {
 }
 
 .footer__bottom a:hover {
+  color: var(--gold-deep);
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer__legal i {
+  font-style: normal;
+  opacity: 0.5;
+}
+
+.footer__legal a {
+  color: var(--ink-faint);
+}
+
+.footer__legal a:hover {
   color: var(--gold-deep);
 }
 
@@ -3069,7 +3116,7 @@ html[data-theme="dark"] .footer {
   }
 
   .footer__nav {
-    gap: 20px;
+    gap: 12px 16px;
     flex-wrap: wrap;
   }
 

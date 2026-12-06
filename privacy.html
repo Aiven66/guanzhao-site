@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>隐私政策 | 观照 Guanzhao</title>
+  <meta name="description" content="观照 App 隐私政策：了解我们如何收集、使用、存储和保护你的个人信息，以及你享有的数据权利。适用于 Android、iOS 与 HarmonyOS 版本。" />
+  <meta name="theme-color" content="#f6f3ea" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="隐私政策 | 观照 Guanzhao" />
+  <meta property="og:description" content="本地优先、最小必要、公开透明。了解观照如何保护你的个人信息。" />
+  <meta property="og:image" content="assets/icon-1024.png" />
+  <link rel="icon" type="image/png" sizes="216x216" href="assets/icon-216.png" />
+  <link rel="apple-touch-icon" href="assets/icon-216.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-lotus" viewBox="0 0 64 64">
+      <circle cx="32" cy="28" r="15" fill="currentColor" opacity=".14" />
+      <path d="M32 44C24.5 43.2 18.6 37.7 17.8 29.4C24.8 30.2 30.4 35.4 32 44Z" fill="currentColor" opacity=".34" />
+      <path d="M32 44C39.5 43.2 45.4 37.7 46.2 29.4C39.2 30.2 33.6 35.4 32 44Z" fill="currentColor" opacity=".34" />
+      <path d="M32 46C22.4 46 14.8 40.6 12 32.6C21.3 33.6 28.6 38.6 32 46Z" fill="currentColor" opacity=".62" />
+      <path d="M32 46C41.6 46 49.2 40.6 52 32.6C42.7 33.6 35.4 38.6 32 46Z" fill="currentColor" opacity=".62" />
+      <path d="M32 44C22 41.4 16 32.8 16 23.6C25 27 30.6 35.2 32 44Z" fill="currentColor" opacity=".9" />
+      <path d="M32 44C42 41.4 48 32.8 48 23.6C39 27 33.4 35.2 32 44Z" fill="currentColor" opacity=".9" />
+      <path d="M32 46C28.5 38.8 28.5 28.8 32 20C35.5 28.8 35.5 38.8 32 46Z" fill="currentColor" />
+      <path d="M32 47.5C23 49.6 15 48.6 10.4 46.4C18.4 43.4 26.8 43.4 32 47.5Z" fill="currentColor" opacity=".42" />
+      <path d="M32 47.5C41 49.6 49 48.6 53.6 46.4C45.6 43.4 37.2 43.4 32 47.5Z" fill="currentColor" opacity=".42" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.5v11.2m0 0 4.1-4.1M12 14.7l-4.1-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M4.8 16.6v1.9c0 1.1.9 2 2 2h10.4c1.1 0 2-.9 2-2v-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13.4M13.2 6.6 19 12l-5.8 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M19.4 14.6C18.2 15.3 16.8 15.7 15.3 15.7C11 15.7 7.5 12.2 7.5 7.9C7.5 6.5 7.9 5.1 8.6 3.9C5.2 5 3 8.1 3 11.6C3 16.3 6.7 20 11.4 20C14.8 20 17.8 18.1 19.4 14.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.5" fill="none" />
+      <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="观照官网首页">
+        <span class="brand__mark"><svg class="i"><use href="#i-lotus" /></svg></span>
+        <span class="brand__text"><strong>观照</strong><em>GUANZHAO</em></span>
+      </a>
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html">返回官网</a>
+        <a href="privacy.html" aria-current="page">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式" aria-pressed="false">
+          <svg class="theme-toggle__moon"><use href="#i-moon" /></svg>
+          <svg class="theme-toggle__sun"><use href="#i-sun" /></svg>
+        </button>
+        <a class="btn btn--small" href="index.html#download">下载 App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow__line"></span>法律文件 · LEGAL</p>
+        <div class="legal-switch">
+          <a class="is-active" href="privacy.html" aria-current="page">隐私政策</a>
+          <a href="terms.html">服务条款</a>
+        </div>
+        <h1>隐私政策</h1>
+        <p class="legal-sub">观照 Guanzhao · 我们如何收集、使用与保护你的信息。我们坚持本地优先、最小必要、公开透明。</p>
+        <div class="legal-meta">
+          <span>生效日期：2026 年 12 月 6 日</span>
+          <span>更新日期：2026 年 12 月 6 日</span>
+          <span>版本：1.0</span>
+          <span>适用：Android / iOS / HarmonyOS</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap legal-main">
+      <aside class="legal-toc" aria-label="隐私政策目录">
+        <p class="legal-toc__label">CONTENTS · 目录</p>
+        <nav>
+          <a href="#collect">01 我们收集哪些信息</a>
+          <a href="#use">02 我们如何使用信息</a>
+          <a href="#share">03 信息共享与第三方</a>
+          <a href="#storage">04 存储与跨境传输</a>
+          <a href="#security">05 数据安全</a>
+          <a href="#rights">06 你的权利</a>
+          <a href="#deletion">07 账号与数据删除</a>
+          <a href="#minors">08 未成年人保护</a>
+          <a href="#permissions">09 权限说明</a>
+          <a href="#sdk">10 第三方 SDK 与摘要</a>
+          <a href="#changes">11 政策更新</a>
+          <a href="#contact">12 联系我们</a>
+        </nav>
+        <div class="legal-toc__contact">
+          <b>个人信息保护请求</b>
+          <span>注销账号、查阅、更正或删除数据</span>
+          <a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a>
+        </div>
+      </aside>
+
+      <article class="legal-body">
+        <div class="legal-callout">
+          <h2>先读这里</h2>
+          <ul>
+            <li><strong>本地优先：</strong>你的日记、心情、练习记录、阅读进度与导入内容默认只保存在本机，不上传到我们的服务器。</li>
+            <li><strong>最小必要：</strong>仅在邮箱验证、内容更新、产品分析与意见反馈等场景处理必要信息。</li>
+            <li><strong>不卖数据：</strong>我们不出售个人信息，不将日记或情绪内容用于广告，也不进行跨应用追踪。</li>
+            <li><strong>由你掌控：</strong>支持导出与清除练习数据；可通过邮件申请注销账号并删除云端记录。</li>
+          </ul>
+        </div>
+
+        <p>观照（Guanzhao，以下简称“本应用”）是一款融合冥想练习、自然声场、国学经典阅读与修心日记的东方静心应用。本政策说明我们在你使用本应用及观照官网时如何处理个人信息，以及你享有的权利。</p>
+        <p>请在使用前仔细阅读。你开始使用本应用，即表示你已了解本政策所述的信息处理方式。若你不同意，请停止使用并卸载本应用。</p>
+
+        <section class="legal-section" id="collect">
+          <h2><span>01</span>我们收集哪些信息</h2>
+
+          <h3>1.1 你主动提供的信息</h3>
+          <ul class="legal-list">
+            <li><strong>账号信息：</strong>昵称、邮箱地址、账号标识、注册时间。用于创建账号、登录、识别用户与找回账号。</li>
+            <li><strong>邮箱验证信息：</strong>邮箱地址与验证码。为发送验证码，我们会将邮箱提交给 Supabase Auth，由其为该邮箱创建用于验证的技术凭证；你的真实登录密码不会上传。</li>
+            <li><strong>意见反馈：</strong>反馈分类、反馈内容、评分，以及你在登录状态下关联的昵称、邮箱、App 版本与设备平台。用于回复问题、定位故障与改进产品。</li>
+            <li><strong>邮件联系：</strong>你主动发送邮件时提供的邮箱地址、邮件正文与附件。</li>
+          </ul>
+
+          <h3>1.2 因使用服务自动收集的信息</h3>
+          <ul class="legal-list">
+            <li><strong>产品使用事件：</strong>启动、页面浏览、练习开始与完成、阅读、日记、登录/注册、反馈提交等操作，以及事件名称、页面、发生时间、App 版本与设备平台。</li>
+            <li><strong>标识信息：</strong>登录后，使用事件会与你的账号标识关联；未登录时使用随机生成的匿名标识。我们不会在事件中写入你的日记正文、心情内容、每日一偈心得、导入文章/图片/音频或上传音频内容。</li>
+            <li><strong>网络请求信息：</strong>为完成登录、验证码、内容更新、反馈提交等请求，服务器可能接收 IP 地址、请求时间、基础设备与网络信息。这些信息主要用于安全防护、故障排查与服务稳定性。</li>
+          </ul>
+
+          <h3>1.3 仅保存在你设备上的信息</h3>
+          <ul class="legal-list">
+            <li>修心日记、心情记录、打卡、冥想与练习记录、阅读进度、每日一偈心得、个人资料与设置。</li>
+            <li>你主动导入的文章、链接、图片，以及你上传的音频文件；这些内容保存在本机的 localStorage 或 IndexedDB 中。</li>
+            <li>本地账号列表、密码的加盐哈希与盐值。真实密码不会上传到我们的服务器。</li>
+          </ul>
+          <div class="legal-note">
+            <strong>关于系统备份：</strong>上述本地数据默认不会上传到我们的服务器。但如果你启用了 iCloud、Google 备份、手机厂商云备份或系统迁移，数据可能由操作系统或云服务商备份，适用其隐私政策。你可以在设备系统设置中关闭相应备份。
+          </div>
+
+          <h3>1.4 我们不会主动收集的信息</h3>
+          <ul class="legal-list">
+            <li>我们不会主动收集精确位置、通讯录、短信、通话记录、麦克风、相机、相册、剪贴板、日历、健康数据或生物识别信息。</li>
+            <li>你通过系统文件选择器主动选择的文件（用于导入文章、图片或音频）仅在本机处理；我们不申请广泛的存储访问权限。</li>
+            <li>我们不会要求你填写宗教信仰、健康状况等敏感个人信息。日记与练习内容仅保存在本机；如你在反馈或邮件中主动提供敏感信息，请谨慎考虑。</li>
+          </ul>
+
+          <h3>1.5 第三方来源</h3>
+          <p>我们不会从第三方购买你的个人信息。在线内容可能来自我们配置的内容服务；当你打开第三方链接时，将离开本应用并适用第三方的隐私政策。</p>
+        </section>
+
+        <section class="legal-section" id="use">
+          <h2><span>02</span>我们如何使用信息</h2>
+          <ul class="legal-list">
+            <li><strong>账号与验证：</strong>创建账号、登录、发送与验证邮箱验证码、识别用户身份。</li>
+            <li><strong>提供核心功能：</strong>获取推荐内容与音频地址、保存你的设置、展示练习与成长数据，以及完成你主动发起的导入与导出。</li>
+            <li><strong>改进产品：</strong>统计功能使用情况、排查故障、优化体验。我们优先使用聚合或去标识化数据。</li>
+            <li><strong>处理反馈：</strong>回复你的问题、定位故障、改进内容与功能。</li>
+            <li><strong>安全与合规：</strong>防止滥用、欺诈与攻击，履行法律义务，响应监管或司法机关的合法要求。</li>
+          </ul>
+          <p>我们不会将你的个人信息用于广告投放、出售或出租，也不会进行跨应用或跨网站的广告追踪。</p>
+          <p><strong>处理依据：</strong>我们依据你的同意、履行服务合同所必需、履行法定义务，以及在合理范围内维护服务安全与改进产品的正当利益处理信息。涉及敏感个人信息、向境外提供个人信息或法律规定的其他情形时，我们会依法取得单独同意或采取相应合法机制。</p>
+          <p>你可以随时撤回同意，但撤回不影响撤回前已进行的处理。撤回后，部分依赖该信息的功能可能无法继续使用。</p>
+        </section>
+
+        <section class="legal-section" id="share">
+          <h2><span>03</span>信息共享与第三方</h2>
+          <ul class="legal-list">
+            <li><strong>服务提供商：</strong>Supabase（账号认证、数据库与邮件验证码）、PostHog（产品分析）、应用商店（应用分发与内购）、GitHub Pages（官网托管）及邮件服务商。它们仅按我们的指示处理信息，并受合同或隐私政策约束。</li>
+            <li><strong>法律要求：</strong>为遵守法律、法院或监管要求，或为保护用户、公众及我们的合法权利与安全，我们可能披露必要信息。</li>
+            <li><strong>业务转移：</strong>如发生合并、收购或重组，信息可能转移给承接方。我们会要求承接方继续受本政策约束，并依法通知你。</li>
+          </ul>
+          <p>我们不会出售、出租你的个人信息，不会向广告网络共享，也不会进行跨应用追踪。第三方链接打开后适用第三方的隐私政策，请自行阅读。</p>
+        </section>
+
+        <section class="legal-section" id="storage">
+          <h2><span>04</span>存储与跨境传输</h2>
+          <h3>4.1 存储位置</h3>
+          <ul class="legal-list">
+            <li><strong>本地：</strong>日记、心情、练习记录、阅读进度与导入内容保存在你的设备上。卸载应用或清除应用数据会删除这些本地数据（系统备份除外）。</li>
+            <li><strong>云端：</strong>账号信息、邮箱、反馈与使用事件存储在我们使用的云服务中。官网为静态页面，由 GitHub Pages 托管。</li>
+          </ul>
+          <h3>4.2 保留期限</h3>
+          <ul class="legal-list">
+            <li>账号信息：保留至你申请注销账号。</li>
+            <li>使用事件：在实现分析目的所需期限内保留，随后删除或匿名化。</li>
+            <li>反馈信息：在处理完毕后的合理期限内保留，用于跟进问题与改进产品。</li>
+            <li>法律法规另有保存要求的，我们按要求保留。</li>
+          </ul>
+          <h3>4.3 跨境传输</h3>
+          <p>我们的云服务提供商可能在你所在国家或地区以外处理信息。我们会采取合同约束、访问控制等必要措施保护信息；如适用法律要求，我们会取得单独同意，或履行安全评估、备案等法定程序。</p>
+          <p>由于核心练习数据默认仅保存在本机，跨境处理主要涉及账号、邮箱、反馈与使用事件。</p>
+        </section>
+
+        <section class="legal-section" id="security">
+          <h2><span>05</span>数据安全</h2>
+          <ul class="legal-list">
+            <li>我们采用 HTTPS/TLS 加密传输、本地密码加盐哈希、最小权限与访问控制等措施保护信息。</li>
+            <li>我们要求员工与服务商遵守保密义务，并仅在必要范围内访问信息。</li>
+            <li>任何技术手段都无法保证 100% 安全。请使用设备锁屏与强密码，并避免在反馈或邮件中发送不必要的敏感信息。</li>
+            <li>如发生个人信息泄露、篡改或丢失，我们会依法及时告知你并采取补救措施。</li>
+          </ul>
+          <p>如你发现安全漏洞，请通过 <a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a> 联系我们，我们会在合理期限内跟进。</p>
+        </section>
+
+        <section class="legal-section" id="rights">
+          <h2><span>06</span>你的权利</h2>
+          <p>在适用法律允许的范围内，你对自己的个人信息享有以下权利：</p>
+          <ul class="legal-list">
+            <li><strong>查阅与复制：</strong>了解我们处理了哪些信息，并获取副本。</li>
+            <li><strong>更正与补充：</strong>要求更正不准确或不完整的信息。</li>
+            <li><strong>删除：</strong>在法定情形下要求删除个人信息。</li>
+            <li><strong>撤回同意：</strong>对你基于同意处理的信息撤回授权。</li>
+            <li><strong>限制或拒绝：</strong>在法定情形下限制或拒绝某些处理。</li>
+            <li><strong>可携带：</strong>通过 App 内的导出功能获取练习数据副本。</li>
+            <li><strong>解释与投诉：</strong>要求解释处理规则，或向监管机构投诉。</li>
+          </ul>
+          <p><strong>如何行使：</strong>练习数据可在 App 内「我的 → 设置 → 导出我的数据」获取，或使用「清除练习数据」删除；账号及云端数据请发送邮件至 <a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a>。为保护你的信息，我们可能需要核验身份，并在 15 个工作日内回复。</p>
+        </section>
+
+        <section class="legal-section" id="deletion">
+          <h2><span>07</span>账号与数据删除</h2>
+          <h3>7.1 清除练习数据</h3>
+          <p>你可以在 App 内「我的 → 设置 → 清除练习数据」删除打卡、日记、冥想记录等练习数据。该操作不会注销账号，账号与基础资料仍会保留。</p>
+
+          <h3>7.2 导出数据</h3>
+          <p>你可以在设置中导出练习数据的 JSON 文件。导出文件由你自行保存，请妥善保管。</p>
+
+          <h3>7.3 注销账号</h3>
+          <p>如需注销账号，请发送邮件至 <a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a>，邮件主题注明“注销观照账号”，并说明注册邮箱。我们核验身份后，将在 15 个工作日内删除账号信息与云端用户记录，并对使用事件进行删除或匿名化处理。反馈信息将在法律允许的范围内删除或保留必要记录。</p>
+          <p>注销不可恢复。请在注销前导出你需要保留的数据。</p>
+
+          <h3>7.4 本地数据</h3>
+          <div class="legal-note">
+            <strong>请注意：</strong>仅保存在你设备上的日记、练习记录与导入内容，我们无法远程删除。请卸载本应用，或在设备系统设置中清除应用数据。若你启用了 iCloud、Google 或手机厂商云备份，请同时在相应备份中删除。
+          </div>
+          <p>删除请求处理完成后，相关云端数据会从在线系统中移除；备份副本可能在合理期限内清除（通常不超过 30 天），法律法规另有要求的除外。</p>
+        </section>
+
+        <section class="legal-section" id="minors">
+          <h2><span>08</span>未成年人保护</h2>
+          <ul class="legal-list">
+            <li>本应用主要面向 14 周岁及以上用户。未满 14 周岁的未成年人，请在监护人的同意和指导下使用。</li>
+            <li>我们不专门面向儿童，也不会在明知的情况下收集未满 14 周岁儿童的个人信息。如你是监护人并发现相关情况，请联系我们删除。</li>
+            <li>已满 14 周岁但未满 18 周岁的未成年人，请在监护人同意和指导下使用，并避免在反馈或邮件中提供敏感信息。</li>
+            <li>应用商店的年龄分级以商店页面展示为准。</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="permissions">
+          <h2><span>09</span>权限说明</h2>
+          <p>本应用仅申请实现功能所必需的权限。你可以随时在系统设置中关闭非必需权限，关闭后相关功能可能无法使用，但不影响其他功能。</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table table--permissions">
+              <thead>
+                <tr><th>权限</th><th>用途</th><th>是否必需</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>网络访问</td><td>登录、邮箱验证、内容更新、反馈提交与产品分析</td><td>在线功能必需</td><td>关闭后仍可使用已下载的离线内容</td></tr>
+                <tr><td>前台服务 / 媒体播放</td><td>息屏与后台播放音频</td><td>使用音频时必需</td><td>仅在播放时启用，可在系统设置中停止</td></tr>
+                <tr><td>通知</td><td>媒体播放控制与必要提醒</td><td>可选</td><td>拒绝不影响核心练习功能</td></tr>
+                <tr><td>唤醒锁</td><td>保持音频连续播放</td><td>可选</td><td>由播放状态自动启用</td></tr>
+                <tr><td>文件选择</td><td>导入文章、图片或音频</td><td>仅你主动导入时</td><td>由系统文件选择器控制，不申请广泛存储权限</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>iOS 说明：</strong>本应用使用后台音频与通知能力；不请求广告标识（IDFA）、不请求 App Tracking Transparency 授权，不访问位置、通讯录、麦克风或相机。文件导入通过系统选择器完成。</p>
+        </section>
+
+        <section class="legal-section" id="sdk">
+          <h2><span>10</span>第三方 SDK 与数据安全摘要</h2>
+          <h3>10.1 第三方 SDK / 服务清单</h3>
+          <div class="legal-table-wrap">
+            <table class="legal-table table--sdk">
+              <thead>
+                <tr><th>名称</th><th>提供方</th><th>用途</th><th>处理的信息</th><th>隐私政策</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Supabase</td>
+                  <td>Supabase Inc.</td>
+                  <td>账号认证、数据库、邮件验证码</td>
+                  <td>邮箱、账号标识、昵称、反馈内容、使用事件、App 版本与平台</td>
+                  <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
+                </tr>
+                <tr>
+                  <td>PostHog</td>
+                  <td>PostHog Inc.</td>
+                  <td>产品分析</td>
+                  <td>账号或匿名标识、事件名称、页面、App 版本、平台；已关闭 IP 采集、会话录制与自动捕获</td>
+                  <td><a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></td>
+                </tr>
+                <tr>
+                  <td>GitHub Pages</td>
+                  <td>GitHub, Inc.</td>
+                  <td>官网静态托管</td>
+                  <td>访问官网时的 IP 地址与请求日志，由 GitHub 按其政策处理</td>
+                  <td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub 隐私声明</a></td>
+                </tr>
+                <tr>
+                  <td>Apple App Store / Google Play</td>
+                  <td>Apple Inc. / Google LLC</td>
+                  <td>应用分发、内购与商店诊断</td>
+                  <td>由应用商店按其隐私政策处理</td>
+                  <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a></td>
+                </tr>
+                <tr>
+                  <td>邮件服务</td>
+                  <td>Supabase 或其邮件服务商</td>
+                  <td>发送邮箱验证码或必要通知</td>
+                  <td>邮箱地址与邮件内容</td>
+                  <td>以 Supabase 隐私政策为准</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="legal-note"><strong>说明：</strong>以上服务均不包含广告投放、跨应用追踪、位置或通讯录采集功能。我们不会向广告网络共享你的个人信息。</p>
+
+          <h3>10.2 App Store 数据收集摘要</h3>
+          <div class="legal-table-wrap">
+            <table class="legal-table table--appstore">
+              <thead>
+                <tr><th>数据类别</th><th>是否收集</th><th>是否关联身份</th><th>用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>联系信息（邮箱、昵称）</td><td>是</td><td>是</td><td>账号、验证、反馈处理</td></tr>
+                <tr><td>用户内容（你主动提交的反馈）</td><td>是</td><td>登录时关联</td><td>客服与产品改进</td></tr>
+                <tr><td>标识符（账号 ID / 匿名 ID）</td><td>是</td><td>是 / 否</td><td>账号识别、产品分析</td></tr>
+                <tr><td>使用数据（产品交互）</td><td>是</td><td>是 / 否</td><td>产品分析</td></tr>
+                <tr><td>诊断数据</td><td>否</td><td>—</td><td>应用商店可能按其政策收集</td></tr>
+                <tr><td>位置、通讯录、健康、财务、浏览/搜索历史、敏感信息</td><td>否</td><td>—</td><td>—</td></tr>
+                <tr><td>跨应用/网站追踪</td><td>否</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>传输加密：是。数据出售：否。删除请求：可通过 App 内清除练习数据或邮件申请注销账号。</p>
+
+          <h3>10.3 Google Play 数据安全摘要</h3>
+          <ul class="legal-list">
+            <li><strong>收集：</strong>个人信息（邮箱、昵称）、应用活动（产品交互）、应用信息与性能（App 版本、平台）、用户内容（反馈）。</li>
+            <li><strong>共享：</strong>仅与服务提供商 Supabase、PostHog 按指示处理；不出售个人信息。</li>
+            <li><strong>安全：</strong>传输中加密；支持通过 App 内功能或邮件请求删除数据。</li>
+            <li><strong>不收集：</strong>位置、通讯录、短信、照片/视频（你主动选择的文件仅在本机处理）、健康、财务信息。</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="changes">
+          <h2><span>11</span>政策更新</h2>
+          <p>我们可能根据功能变化、法律法规或应用商店要求更新本政策。更新后的政策会在观照官网与本应用内发布，并标注更新日期。涉及处理目的、信息类型、共享对象或你的权利的重大变更，我们会通过应用内弹窗、公告或邮件等方式提示，并在法律要求时重新取得同意。</p>
+          <p>在法律允许的范围内，你在更新生效后继续使用本应用，视为接受更新后的政策；如你不同意，请停止使用并卸载本应用。</p>
+          <p>历史版本可通过 <a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a> 索取。</p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2><span>12</span>联系我们</h2>
+          <p>如你对本政策有任何疑问、意见或请求，或需要行使个人信息权利，请通过以下方式联系：</p>
+          <div class="legal-contact-card">
+            <dl>
+              <dt>运营者</dt><dd>观照 App 开发团队</dd>
+              <dt>个人信息保护</dt><dd><a href="mailto:tong1025619710@126.com">tong1025619710@126.com</a></dd>
+              <dt>回复时间</dt><dd>15 个工作日内</dd>
+              <dt>适用版本</dt><dd>Android、iOS、HarmonyOS 及观照官网</dd>
+            </dl>
+          </div>
+          <p>如你对我们的回复不满意，或认为我们的处理损害了你的合法权益，你可以向所在地的个人信息保护监管机构投诉或举报。</p>
+        </section>
+
+        <div class="legal-bottom">
+          <span>生效日期：2026 年 12 月 6 日 · 版本 1.0</span>
+          <div class="legal-bottom__links">
+            <a href="privacy.html">隐私政策</a>
+            <a href="terms.html">服务条款</a>
+            <a href="index.html">返回官网</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div class="footer__brand">
+        <span class="brand__mark"><svg class="i"><use href="#i-lotus" /></svg></span>
+        <div><strong>观照</strong><span>观照自心 · 安住当下</span></div>
+      </div>
+      <nav class="footer__nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#features">功能</a>
+        <a href="index.html#download">下载</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </nav>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© 2026 观照 Guanzhao</span>
+      <span>观照自心 · 安住当下</span>
+      <span class="footer__legal"><a href="privacy.html">隐私政策</a><i>·</i><a href="terms.html">服务条款</a></span>
+      <a href="index.html">返回官网</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
