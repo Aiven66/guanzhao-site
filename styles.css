@@ -341,6 +341,49 @@ html[data-theme="dark"] .theme-toggle__sun {
   display: block;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.lang-toggle:hover {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+  background: rgba(197, 160, 92, 0.08);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.lang-toggle svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.9;
+}
+
+.lang-toggle__label {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex;
@@ -3167,6 +3210,26 @@ html[data-theme="dark"] .footer {
   .btn__meta {
     font-size: 9.5px;
     padding-left: 7px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav__actions {
+    gap: 7px;
+  }
+
+  .lang-toggle {
+    width: 38px;
+    padding: 0;
+  }
+
+  .lang-toggle__label {
+    display: none;
+  }
+
+  .btn--small {
+    padding: 10px 13px;
+    font-size: 11.5px;
   }
 }
 
