@@ -389,7 +389,23 @@
   } catch (err) {
     savedLang = null;
   }
-  applyLang(savedLang === 'en' ? 'en' : 'zh');
+  var urlLang = null;
+  try {
+    urlLang = new URLSearchParams(window.location.search).get('lang');
+  } catch (err) {
+    urlLang = null;
+  }
+  var fromPh = false;
+  try {
+    fromPh = /producthunt\.com/.test(document.referrer || '');
+  } catch (err) {
+    fromPh = false;
+  }
+  if (urlLang === 'en' || urlLang === 'zh') {
+    applyLang(urlLang);
+  } else {
+    applyLang(savedLang === 'en' || fromPh ? 'en' : 'zh');
+  }
 
   if (langToggle) {
     langToggle.addEventListener('click', function () {
